@@ -3,8 +3,8 @@
 spring:
   config.activate.on-profile: default
   sql.init.platform: h2
-  security.user.name: sanjeeb
-  security.user.password: db
+  # security.user.name: sanjeeb
+  # security.user.password: db
 cds:
   data-source.auto-config.enabled: false
 ---
@@ -29,6 +29,7 @@ management:
 cds:
   odata-v4:
     endpoint.path: "/jnj"
+  security.authentication.mode: never  
   security:
     authentication.normalize-provider-tenant: true
     mock.users:

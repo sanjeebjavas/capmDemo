@@ -24,8 +24,8 @@ modules:
       - name: srv-api # required by consumers of CAP services (e.g. approuter)
         properties:
           srv-url: ${default-url}
-    requires:
-      - name: jnj-db
+    # requires:
+    #   - name: jnj-db
 
   - name: jnj-db-deployer
     type: hdb
@@ -36,14 +36,14 @@ modules:
       builder: custom
       commands:
         - npm run build
-    requires:
-      - name: jnj-db
+    # requires:
+    #   - name: jnj-db
 
 
 
-resources:
-  - name: jnj-db
-    type: com.sap.xs.hdi-container
-    parameters:
-      service: hana
-      service-plan: hdi-shared
+# resources:
+#   - name: jnj-db
+#     type: com.sap.xs.hdi-container
+#     parameters:
+#       service: hana
+#       service-plan: hdi-shared

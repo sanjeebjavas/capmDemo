@@ -1,18 +1,11 @@
-using { cuid } from '@sap/cds/common';
+using jnj.book as db from '../db/model';
  
 service BookService {
-  entity Books {
-    key ID   : UUID;
-        title: String;
-        stock: Integer;
-  }
+  
+ entity Books as projection on db.Books;
+ entity Authors as projection on db.Authors;
+  
  
  
-  entity Authors {
-    key ID   : UUID;
-        name : String;
-  }
- 
- 
-  action helloWorld()returns String;
+  
 }

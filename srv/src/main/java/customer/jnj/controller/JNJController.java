@@ -1,10 +1,14 @@
 package customer.jnj.controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+
 import org.springframework.web.bind.annotation.RestController;
+import com.auth0.jwt.algorithms.Algorithm;
+import com.auth0.jwt.interfaces.DecodedJWT;
+import com.auth0.jwt.interfaces.JWTVerifier;
 
 import com.auth0.jwt.JWT;
-import com.auth0.jwt.algorithms.Algorithm;
+
+
 
 import java.util.*;
 
@@ -14,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/jnj")
 public class JNJController {
 
-    @GetMapping("/createToken")
+      @GetMapping("/createToken")
     public String getToken() {
         String secret = "your-secret-key";
         Algorithm algorithm = Algorithm.HMAC256(secret);
@@ -28,14 +32,22 @@ public class JNJController {
 
          return "Token = " + token ;
     }
-    @PostMapping("/verifyToken")
-    public String verifyToken(){
-         try(){
-            
+
+    @GetMapping("/verifyToken")
+
+    public String verifyTokenGWTnbn(){
+
+        String role="";
+        String secret = "your-secret-key";
+
+        Algorithm algorithm=Algorithm.HMAC256(secret);
+         try{
+
         JWTVerifier verifier = JWT.require(algorithm)
                 .withIssuer("my-app") // Optional: match expected issuer
                 .build();
-            String token =getToken();
+            String token ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJteS1hcHAiLCJzdWIiOiJ1c2VyMTIzIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzU1ODYyOTM4LCJleHAiOjE3NTU4NjY1Mzh9.eiPn8fTgzoLfR0hCAjGV-6mO3Ru2bpPRsWD_0Cy6QRc";
+            //System.out.println(token);
             DecodedJWT jwt = verifier.verify(token);
 
             System.out.println("Subject: " + jwt.getSubject());
@@ -43,16 +55,18 @@ public class JNJController {
             System.out.println("Expires At: " + jwt.getExpiresAt());
 
             // Extract custom claims
-            String role = jwt.getClaim("role").asString();
+            role = jwt.getClaim("role").asString();
             System.out.println("Role: " + role);
 
             // If you have a list of permissions
             List<String> permissions = jwt.getClaim("permissions").asList(String.class);
             System.out.println("Permissions: " + permissions);
+            return role;
 
         } catch (Exception e) {
-            System.out.println("Invalid token: " + e.getMessage());
+            return  e.getMessage();
         }
+       
 
     }
 }

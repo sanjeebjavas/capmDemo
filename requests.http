@@ -1,0 +1,11 @@
+### Create Categories
+POST       http://localhost:8080/jnj/BookService/Books
+Content-Type: application/json
+
+{
+      "ID": "B009",
+      "title": "Thinking Fast and Slow",
+      "stock": 90
+    }
+
+# {"ID": "B005", "name": "TechEd", "descr": "TechEd related topics", "children": [{"ID": 10, "name": "CAP Java", "descr": "Run on Java"}, {"ID": 11, "name": "CAP Node.js", "descr": "Run on Node.js"}]}
